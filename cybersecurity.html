@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cybersecurity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0a0a;color:#ddd;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+#scroll-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.5));z-index:200;width:0;box-shadow:0 0 12px rgba(255,255,255,.4)}
+.hdr{position:fixed;top:0;width:100%;z-index:100;transition:all .5s}
+.hdr.scrolled{background:rgba(10,10,10,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.hdr-inner{max-width:1300px;margin:0 auto;padding:0 2.5rem;height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer;text-decoration:none;position:relative;transition:all .3s}
+.logo:hover{text-shadow:2px 0 #fff,-2px 0 rgba(255,255,255,.3);animation:glitch .3s ease}
+@keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,2px)}80%{transform:translate(1px,-2px)}100%{transform:translate(0)}}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{padding:8px 16px;color:rgba(255,255,255,.45);font-size:.875rem;text-decoration:none;transition:color .3s;position:relative}
+.nav a::after{content:'';position:absolute;bottom:2px;left:50%;width:0;height:1px;background:#fff;transition:all .3s}
+.nav a:hover,.nav a.active{color:#fff}
+.nav a.active::after,.nav a:hover::after{width:80%;left:10%}
+.cta-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;background:#fff;color:#000;font-size:.875rem;font-weight:600;border-radius:999px;text-decoration:none;cursor:pointer;border:none;transition:all .3s;position:relative;overflow:hidden}
+.cta-btn:hover{transform:scale(1.04);box-shadow:0 4px 20px rgba(255,255,255,.12)}
+.cta-btn img{width:14px;height:14px;transition:transform .3s}
+.cta-btn:hover img{transform:translateX(4px)}
+.cta-btn .ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.15);transform:scale(0);animation:rippleOut .6s ease-out forwards;pointer-events:none}
+@keyframes rippleOut{to{transform:scale(4);opacity:0}}
+.mob-btn{display:none;background:none;border:none;color:#fff;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center}
+.mob-menu{display:none;flex-direction:column;gap:4px;padding:24px;background:rgba(10,10,10,.9);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.05)}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:12px 0;color:rgba(255,255,255,.5);font-size:1rem;text-decoration:none;transition:all .3s}
+.mob-menu a:hover{color:#fff;padding-left:8px}
+@media(max-width:1023px){.nav{display:none}.mob-btn{display:flex}}
+section{position:relative;overflow:hidden;padding:80px 0}
+.container{max-width:1300px;margin:0 auto;padding:0 2.5rem;position:relative;z-index:2}
+.sec-label{color:rgba(255,255,255,.25);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;animation:tagFloat 3s ease-in-out infinite}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.sec-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:#fff;line-height:1.15;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.5) 50%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:textShimmer 4s linear infinite}
+@keyframes textShimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.sec-text{color:rgba(255,255,255,.4);font-size:.95rem;line-height:1.7;max-width:600px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.sep{border-top:1px solid rgba(255,255,255,.05);position:relative}
+.sep::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:1px;background:radial-gradient(ellipse,rgba(255,255,255,.15),transparent);z-index:5;animation:lineSweep 6s ease-in-out infinite alternate}
+@keyframes lineSweep{0%{left:10%;transform:translateX(0)}100%{left:90%;transform:translateX(-100%)}}
+#home{padding-top:140px;padding-bottom:100px}
+.hero-title{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:700;color:#fff;line-height:1.08;letter-spacing:-.02em;text-shadow:0 0 40px rgba(255,255,255,.04)}
+.hero-title span{display:inline-block;opacity:0;animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards;text-shadow:0 0 30px rgba(255,255,255,.03)}
+@keyframes wordIn{0%{opacity:0;transform:translateY(45px) rotateX(40deg)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
+.hero-title::after{content:'|';display:inline-block;color:rgba(255,255,255,.4);animation:blink 1s step-end infinite;margin-left:4px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.trust{margin-top:2rem}.trust p{color:rgba(255,255,255,.35);font-size:.8rem;margin-bottom:8px}
+.avatars{display:flex}.avatars img{width:38px;height:38px;border-radius:50%;border:2px solid #0a0a0a;margin-left:-10px;transition:transform .3s;opacity:0}
+.avatars img:first-child{margin-left:0}.avatars img:hover{transform:scale(1.15);z-index:2}
+.avatars.popped img{animation:avatarPop .5s cubic-bezier(.22,1,.36,1) forwards}
+.avatars.popped img:nth-child(1){animation-delay:.1s}.avatars.popped img:nth-child(2){animation-delay:.2s}.avatars.popped img:nth-child(3){animation-delay:.3s}.avatars.popped img:nth-child(4){animation-delay:.4s}
+@keyframes avatarPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.hero-right p{color:rgba(255,255,255,.4);font-size:1.05rem;line-height:1.7;margin-bottom:2rem}
+.hero-btns{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.explore{color:rgba(255,255,255,.45);font-size:.875rem;font-weight:500;cursor:pointer;transition:color .3s;text-decoration:none}
+.explore:hover{color:#fff}
+.sr{opacity:0;transform:translateY(55px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.sr.v{opacity:1;transform:translateY(0)}
+.sr-l{opacity:0;transform:translateX(-70px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.sr-l.v{opacity:1;transform:translateX(0)}
+.sr-r{opacity:0;transform:translateX(70px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.sr-r.v{opacity:1;transform:translateX(0)}
+.sr-s{opacity:0;transform:scale(.85);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.sr-s.v{opacity:1;transform:scale(1)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+.bg-c{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.bg-c.ring{border:1px solid rgba(255,255,255,.04)}.bg-c.ring-b{border:1px solid rgba(255,255,255,.07)}
+.bg-c.glow{background:radial-gradient(circle,rgba(255,255,255,.03) 0%,transparent 70%)}
+.bg-c.dash{border:1px dashed rgba(255,255,255,.04)}
+@keyframes cFloat{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-15px)}50%{transform:translate(-5px,-25px)}75%{transform:translate(-15px,-10px)}}
+.bg-c.fl{animation:cFloat 22s ease-in-out infinite}
+@keyframes cPulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.7;transform:scale(1.05)}}
+.bg-c.pulse{animation:cPulse 6s ease-in-out infinite}
+.bg-c.spin{animation:bgSpin 60s linear infinite}
+@keyframes bgSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+#bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;animation:gridMove 20s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:80px 80px}}
+#scan-line{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:scanDown 8s linear infinite;box-shadow:0 0 30px 10px rgba(255,255,255,.02)}
+@keyframes scanDown{0%{top:-2px}100%{top:100%}}
+.bg-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);opacity:0;transition:opacity 2s}
+.bg-orb.on{opacity:1}
+#orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.025),transparent 70%);animation:orbFloat1 25s ease-in-out infinite}
+#orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.02),transparent 70%);animation:orbFloat2 30s ease-in-out infinite}
+#orb3{width:350px;height:350px;background:radial-gradient(circle,rgba(255,255,255,.018),transparent 70%);animation:orbFloat3 22s ease-in-out infinite}
+@keyframes orbFloat1{0%{top:10%;left:10%}25%{top:30%;left:60%}50%{top:60%;left:40%}75%{top:20%;left:70%}100%{top:10%;left:10%}}
+@keyframes orbFloat2{0%{top:60%;left:70%}25%{top:20%;left:20%}50%{top:40%;left:80%}75%{top:70%;left:30%}100%{top:60%;left:70%}}
+@keyframes orbFloat3{0%{top:40%;left:50%}25%{top:70%;left:10%}50%{top:10%;left:60%}75%{top:50%;left:80%}100%{top:40%;left:50%}}
+#bg-noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift .5s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0)}25%{transform:translate(-2px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0)}}
+#hero-pulse{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,255,255,.03),transparent 60%);animation:heroPulse 5s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.3);opacity:1}}
+.particle{position:absolute;width:3px;height:3px;background:rgba(255,255,255,.08);border-radius:50%;pointer-events:none;z-index:1}
+@keyframes particleUp{0%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-400px) scale(0)}}
+.card{padding:2rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;transition:all .5s cubic-bezier(.22,1,.36,1);position:relative;transform-style:preserve-3d;perspective:800px;animation:cardBreathe 6s ease-in-out infinite}
+.card:hover{box-shadow:0 20px 50px rgba(0,0,0,.45);border-color:rgba(255,255,255,.15)}
+@keyframes cardBreathe{0%,100%{box-shadow:0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 20px rgba(255,255,255,.02)}}
+.card::before{content:'';position:absolute;inset:0;border-radius:1rem;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card img.card-img{width:100%;height:210px;object-fit:cover;border-radius:.75rem;margin-bottom:1.25rem;transition:transform .6s}
+.card:hover img.card-img{transform:scale(1.06)}
+.card h3{color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:6px}.card .card-desc{color:rgba(255,255,255,.35);font-size:.85rem}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marq-wrap{overflow:hidden;position:relative}
+.marq-fade-l,.marq-fade-r{position:absolute;top:0;bottom:0;width:60px;z-index:3;pointer-events:none}
+.marq-fade-l{left:0;background:linear-gradient(90deg,#0a0a0a,transparent)}
+.marq-fade-r{right:0;background:linear-gradient(270deg,#0a0a0a,transparent)}
+.marq-track{display:flex;align-items:center;gap:4rem;animation:marq 30s linear infinite;width:max-content}
+.marq-track:hover{animation-play-state:paused}
+.marq-track img{height:28px;opacity:.35;transition:opacity .4s,transform .4s;flex-shrink:0}
+.marq-track img:hover{opacity:.85;transform:scale(1.3)}
+.marq-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.03),transparent);animation:marqGlow 4s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes marqGlow{0%{left:-120px}100%{left:calc(100% + 120px)}}
+.sol-row{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;margin-bottom:5rem}
+.sol-row:last-child{margin-bottom:0}
+.sol-row .sol-num{position:absolute;top:1rem;left:1rem;font-size:5rem;font-weight:800;color:rgba(255,255,255,.03);pointer-events:none}
+.sol-row .sol-img{position:relative;border-radius:1rem;overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:transform .3s ease-out}
+.sol-row .sol-img img{width:100%;height:300px;object-fit:cover;transition:transform .6s}
+.sol-row:hover .sol-img img{transform:scale(1.08)}
+.sol-tag{color:rgba(255,255,255,.2);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.sol-title{color:#fff;font-size:1.7rem;font-weight:700;margin-bottom:12px}
+.sol-desc{color:rgba(255,255,255,.35);font-size:.85rem;line-height:1.7;margin-bottom:1.5rem}
+@media(max-width:900px){.sol-row{grid-template-columns:1fr}.sol-row.rev .sol-text{order:1}.sol-row.rev .sol-img-wrap{order:2}}
+.ind-card{padding:1.75rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;transition:all .45s cubic-bezier(.22,1,.36,1);position:relative;transform-style:preserve-3d;animation:cardBreathe 6s ease-in-out infinite}
+.ind-card:hover{border-color:rgba(255,255,255,.15);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ind-card::before{content:'';position:absolute;inset:0;border-radius:1rem;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.ind-card:hover::before{opacity:1}
+.ind-card img{height:48px;margin-bottom:1rem;opacity:.6;transition:all .4s}
+.ind-card:hover img{opacity:1;transform:scale(1.1)}
+.ind-card h2{color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:8px;white-space:pre-line}
+.ind-card p{color:rgba(255,255,255,.35);font-size:.82rem;line-height:1.6}
+.stat-card{padding:2rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;text-align:center;transition:all .45s;transform-style:preserve-3d;animation:cardBreathe 6s ease-in-out infinite}
+.stat-card:hover{border-color:rgba(255,255,255,.15)}
+.stat-card h2{font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:4px;transition:transform .4s}
+.stat-card:hover h2{transform:scale(1.1)}
+.stat-card h4{color:rgba(255,255,255,.3);font-size:.82rem}
+.stat-card.counted h2{animation:counterBounce .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes counterBounce{0%{transform:scale(.5) translateY(20px);opacity:0}60%{transform:scale(1.12) translateY(-4px)}100%{transform:scale(1) translateY(0);opacity:1}}
+.test-card{padding:2rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;transition:all .5s cubic-bezier(.22,1,.36,1);position:relative;transform-style:preserve-3d;animation:cardBreathe 6s ease-in-out infinite}
+.test-card:hover{border-color:rgba(255,255,255,.15)}
+.test-card::before{content:'';position:absolute;inset:0;border-radius:1rem;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.test-card:hover::before{opacity:1}
+.test-top{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.test-top img{width:48px;height:48px;border-radius:50%;object-fit:cover;transition:transform .4s}
+.test-card:hover .test-top img{transform:scale(1.1)}
+.test-top h4{color:#fff;font-size:.85rem;font-weight:600}
+.test-top p{color:rgba(255,255,255,.25);font-size:.72rem}
+.test-card .quote{color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.65;font-style:italic}
+.price-card{padding:2rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;display:flex;flex-direction:column;transition:all .5s cubic-bezier(.22,1,.36,1);position:relative;transform-style:preserve-3d;animation:cardBreathe 6s ease-in-out infinite}
+.price-card:hover{border-color:rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.price-card::before{content:'';position:absolute;inset:0;border-radius:1rem;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.price-card:hover::before{opacity:1}
+.price-card.pop{border-color:rgba(255,255,255,.15);animation:borderShine 3s ease-in-out infinite,cardBreathe 6s ease-in-out infinite}
+@keyframes borderShine{0%{border-color:rgba(255,255,255,.04)}50%{border-color:rgba(255,255,255,.18)}100%{border-color:rgba(255,255,255,.04)}}
+.price-card .pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 16px;background:#fff;color:#000;font-size:.6rem;font-weight:700;border-radius:999px;text-transform:uppercase;letter-spacing:.1em}
+.price-card h3{color:#fff;font-size:1.2rem;font-weight:600;margin-bottom:4px}
+.price-card .price-desc{color:rgba(255,255,255,.3);font-size:.82rem;margin-bottom:1.5rem}
+.price-card .price-amount{font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:1.5rem}
+.price-card .price-amount span{font-size:.9rem;font-weight:400;color:rgba(255,255,255,.25)}
+.price-feat{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:10px}
+.price-feat img{width:18px;height:18px;flex-shrink:0}
+.price-card .cta-btn{margin-top:auto;width:100%;justify-content:center}
+.form-box{padding:2.5rem;border-radius:1rem;border:1px solid rgba(255,255,255,.06);background:#111;position:relative;overflow:hidden;transition:all .5s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.form-box:hover{border-color:rgba(255,255,255,.12)}
+.form-box .top-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);background-size:200% 100%;animation:topLineMove 3s linear infinite}
+@keyframes topLineMove{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.form-box h3{color:#fff;font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.form-box .form-sub{color:rgba(255,255,255,.2);font-size:.82rem;margin-bottom:2rem}
+label{display:block;color:rgba(255,255,255,.35);font-size:.82rem;margin-bottom:6px}
+input[type="text"],input[type="email"],input[type="password"],textarea{width:100%;padding:14px 16px;background:#0a0a0a;border:1px solid rgba(255,255,255,.07);border-radius:12px;color:#fff;font-size:.85rem;outline:none;transition:all .3s;font-family:inherit}
+input:focus,textarea:focus{border-color:rgba(255,255,255,.25);box-shadow:0 0 0 3px rgba(255,255,255,.05),0 0 20px rgba(255,255,255,.03)}
+textarea{resize:none}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.12)}
+.field{margin-bottom:1.25rem;position:relative}
+.err-msg{color:#f87171;font-size:.72rem;margin-top:5px;display:none}
+.err-msg.show{display:block;animation:errIn .3s ease}
+@keyframes errIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.toggle-pw{position:absolute;right:12px;top:38px;background:none;border:none;color:rgba(255,255,255,.2);font-size:.7rem;cursor:pointer;transition:color .3s}
+.toggle-pw:hover{color:rgba(255,255,255,.5)}
+.submit-btn{width:100%;padding:14px;background:#fff;color:#000;font-size:.85rem;font-weight:600;border:none;border-radius:12px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden}
+.submit-btn:hover{background:#eee;transform:scale(1.02)}
+.submit-btn img{width:14px;height:14px}
+.submit-btn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .6s}
+.submit-btn:hover::after{left:120%}
+.success-msg{padding:12px;border-radius:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#4ade80;font-size:.82rem;margin-bottom:1.25rem;display:none;animation:errIn .4s ease}
+.form-link{text-align:center;margin-top:1.25rem;color:rgba(255,255,255,.2);font-size:.82rem}
+.form-link a{color:rgba(255,255,255,.55);text-decoration:underline;transition:color .3s}
+.form-link a:hover{color:#fff}
+.info-list{margin-top:2rem}.info-list p{color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:10px;transition:all .3s;cursor:default}
+.info-list p:hover{color:rgba(255,255,255,.7);transform:translateX(4px)}
+.step-list{margin-top:2rem}.step-item{display:flex;gap:14px;margin-bottom:1.5rem;cursor:default}
+.step-item .step-num{font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.06);transition:color .4s;flex-shrink:0}
+.step-item:hover .step-num{color:rgba(255,255,255,.15)}
+.step-item h4{color:#fff;font-size:.85rem;font-weight:600;margin-bottom:4px;transition:transform .3s}
+.step-item:hover h4{transform:translateX(4px)}
+.step-item p{color:rgba(255,255,255,.3);font-size:.75rem}
+.contact-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:14px;transition:all .3s}
+.contact-item:hover{color:rgba(255,255,255,.7);transform:translateX(4px)}
+.socials{display:flex;gap:10px;margin-top:1.5rem}
+.socials span{padding:8px 16px;font-size:.72rem;color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.06);border-radius:999px;cursor:pointer;transition:all .3s}
+.socials span:hover{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);transform:scale(1.05);box-shadow:0 0 15px rgba(255,255,255,.08)}
+.cta-sec{text-align:center;padding:5rem 0}
+.cta-sec h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 0}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}}
+.footer-grid h4{color:rgba(255,255,255,.25);font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem}
+.footer-grid p,.footer-grid a{display:block;color:rgba(255,255,255,.4);font-size:.85rem;margin-bottom:8px;text-decoration:none;transition:all .3s;cursor:pointer;position:relative}
+.footer-grid p::after,.footer-grid a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:rgba(255,255,255,.3);transition:width .35s}
+.footer-grid p:hover,.footer-grid a:hover{color:#fff;transform:translateX(4px)}
+.footer-grid p:hover::after,.footer-grid a:hover::after{width:100%}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,.2);font-size:.8rem}
+.footer-bottom a{color:rgba(255,255,255,.12);font-size:.72rem;text-decoration:none;margin-left:1.5rem;transition:color .3s}
+.footer-bottom a:hover{color:rgba(255,255,255,.4)}
+footer{position:relative}footer::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);pointer-events:none}
+#btt{position:fixed;bottom:2rem;right:2rem;z-index:80;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .4s;opacity:0;transform:translateY(20px);pointer-events:none}
+#btt.show{opacity:1;transform:translateY(0);pointer-events:all}
+#btt:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+#cursor-dot{position:fixed;width:8px;height:8px;background:rgba(255,255,255,.5);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .08s;mix-blend-mode:difference;opacity:0}
+#cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(255,255,255,.2);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .15s,width .3s,height .3s;mix-blend-mode:difference;opacity:0}
+body:hover #cursor-dot,body:hover #cursor-ring{opacity:1}
+@media(max-width:1023px){#cursor-dot,#cursor-ring{display:none}}
+.tilt-scroll{transition:transform .15s ease-out;will-change:transform}
+.img-reveal{position:relative;overflow:hidden}.img-reveal::after{content:'';position:absolute;inset:0;background:#111;transform:scaleX(1);transform-origin:right;transition:transform 1s cubic-bezier(.77,0,.175,1)}
+.img-reveal.revealed::after{transform:scaleX(0)}
+body{animation:pageLoad .8s ease}
+@keyframes pageLoad{0%{opacity:0}100%{opacity:1}}
+
+/* === AUTH POPUP MODAL === */
+#popup-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;animation:popOverIn .4s ease forwards}
+@keyframes popOverIn{0%{opacity:0}100%{opacity:1}}
+#popup-overlay.closing{animation:popOverOut .3s ease forwards}
+@keyframes popOverOut{0%{opacity:1}100%{opacity:0}}
+#popup-box{position:relative;width:90%;max-width:440px;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;padding:2.5rem;overflow:hidden;animation:popBoxIn .5s cubic-bezier(.22,1,.36,1) forwards;transform-origin:center}
+@keyframes popBoxIn{0%{opacity:0;transform:scale(.85) translateY(30px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+#popup-overlay.closing #popup-box{animation:popBoxOut .3s ease forwards}
+@keyframes popBoxOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(20px)}}
+#popup-close{position:absolute;top:16px;right:16px;background:none;border:none;color:rgba(255,255,255,.3);font-size:1.6rem;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;line-height:1}
+#popup-close:hover{color:#fff;background:rgba(255,255,255,.08);transform:rotate(90deg)}
+#popup-tabs{display:flex;gap:4px;margin-bottom:1.5rem;background:rgba(255,255,255,.04);border-radius:10px;padding:4px}
+.pop-tab{flex:1;padding:10px;background:none;border:none;color:rgba(255,255,255,.35);font-size:.85rem;font-weight:600;border-radius:8px;cursor:pointer;transition:all .3s;font-family:inherit}
+.pop-tab.active{background:rgba(255,255,255,.1);color:#fff}
+.pop-tab:hover:not(.active){color:rgba(255,255,255,.6)}
+.tab-body{animation:tabFade .4s ease}
+@keyframes tabFade{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+
+/* === SOCIAL LOGIN BUTTONS === */
+.social-divider{display:flex;align-items:center;gap:12px;margin:1.5rem 0;color:rgba(255,255,255,.2);font-size:.72rem;text-transform:uppercase;letter-spacing:.15em}
+.social-divider::before,.social-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+.social-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.7);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .3s;font-family:inherit;position:relative;overflow:hidden}
+.social-btn:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.social-btn svg{width:18px;height:18px;flex-shrink:0}
+.social-btn.google:hover{border-color:rgba(66,133,244,.4);box-shadow:0 4px 20px rgba(66,133,244,.1)}
+.social-btn.linkedin:hover{border-color:rgba(10,102,194,.4);box-shadow:0 4px 20px rgba(10,102,194,.1)}
+.social-btn.github:hover{border-color:rgba(255,255,255,.25);box-shadow:0 4px 20px rgba(255,255,255,.05)}
+.social-btn.microsoft:hover{border-color:rgba(0,120,212,.4);box-shadow:0 4px 20px rgba(0,120,212,.1)}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social-row .social-btn{padding:10px 8px;font-size:.75rem}
+</style>
+</head>
+<body>
+
+<!-- BG LAYERS -->
+<div id="bg-grid"></div>
+<div id="bg-noise"></div>
+<div id="scan-line"></div>
+<div id="orb1" class="bg-orb"></div>
+<div id="orb2" class="bg-orb"></div>
+<div id="orb3" class="bg-orb"></div>
+<div id="scroll-bar"></div>
+<div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <a href="#home" class="logo">Cybersecurity</a>
+    <nav class="nav" id="nav">
+      <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#feedback">Feedback</a>
+      <a href="javascript:void(0)" onclick="openPopup('login')" style="color:rgba(255,255,255,.45);padding:8px 16px;font-size:.875rem;cursor:pointer">Login</a>
+      <a href="javascript:void(0)" onclick="openPopup('register')" style="color:rgba(255,255,255,.45);padding:8px 16px;font-size:.875rem;cursor:pointer">Register</a>
+      <a href="#feedback" class="cta-btn" style="margin-left:12px">Contact Us <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a>
+    </nav>
+    <button class="mob-btn" id="mob-btn" aria-label="Menu"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="mob-menu" id="mob-menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#feedback">Feedback</a>
+    <a href="javascript:void(0)" onclick="openPopup('login');document.getElementById('mob-menu').classList.remove('open')">Login</a>
+    <a href="javascript:void(0)" onclick="openPopup('register');document.getElementById('mob-menu').classList.remove('open')">Register</a>
+    <a href="#feedback" class="cta-btn" style="margin-top:12px;justify-content:center">Contact Us <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="bg-c ring fl" style="width:700px;height:700px;top:-15%;left:-10%"></div>
+  <div class="bg-c ring" style="width:500px;height:500px;top:10%;left:65%"></div>
+  <div class="bg-c glow pulse" style="width:300px;height:300px;top:60%;left:80%"></div>
+  <div class="bg-c dash" style="width:900px;height:900px;top:-30%;left:30%"></div>
+  <div class="bg-c ring spin" style="width:1000px;height:1000px;top:-20%;left:-15%;border-style:dashed"></div>
+  <div class="bg-c ring-b spin" style="width:600px;height:600px;top:30%;left:60%;animation-direction:reverse;animation-duration:45s"></div>
+  <div id="hero-pulse"></div>
+  <div class="container grid2">
+    <div>
+      <h2 class="hero-title">
+        <span style="animation-delay:.0s">Secure </span><span style="animation-delay:.08s">your </span><span style="animation-delay:.16s">digital </span><span style="animation-delay:.24s">world </span><span style="animation-delay:.32s">with </span><br>
+        <span style="animation-delay:.4s">Cybersecurity </span><span style="animation-delay:.48s">Experts.</span>
+      </h2>
+      <div class="trust sr d4"><p>Trusted by 10k+ organizations</p>
+        <div class="avatars">
+          <img src="https://files.peachworlds.com/website/089e8e14-77a1-4ec8-bac6-d25f08565aa0/4.png" alt="">
+          <img src="https://files.peachworlds.com/website/049e174f-9164-41f9-b926-20c0e89af237/1.png" alt="">
+          <img src="https://files.peachworlds.com/website/5d2e0529-6168-44ad-b23c-123321c4e061/3.png" alt="">
+          <img src="https://files.peachworlds.com/website/be6c9221-674a-4617-bb0c-fea4d78d27e9/2.png" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="sr d3">We are a leading provider of cybersecurity solutions, dedicated to protecting businesses from evolving cyber threats.</p>
+      <div class="hero-btns sr d5">
+        <a href="#services" class="cta-btn">Get a Quote <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a>
+        <a href="#services" class="explore">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sep">
+  <div class="bg-c ring fl" style="width:600px;height:600px;top:-20%;left:70%"></div><div class="bg-c glow pulse" style="width:400px;height:400px;top:50%;left:-10%"></div>
+  <div class="container">
+    <div class="grid2" style="margin-bottom:3rem">
+      <div><p class="sec-label sr">SERVICES</p><h2 class="sec-title sr d1">Protect your valuable assets.</h2>
+        <div class="sr d2" style="margin-top:1.5rem;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <a href="#feedback" class="cta-btn">Get a Quote <img src="https://files.peachworlds.com/website/85ae33ae-8898-47c7-b9f3-1604f6670715/arrow-r.svg" alt=""></a><span class="explore">Watch Demo</span>
+        </div>
+      </div>
+      <p class="sec-text sr d3">We offer comprehensive cybersecurity services, from threat detection to incident response, ensuring your business stays secure.</p>
+    </div>
+    <div class="sr-s d3 tilt-scroll img-reveal" style="border-radius:1rem;overflow:hidden;border:1px solid rgba(255,255,255,.08)">
+      <img src="https://files.peachworlds.com/website/b7d3a080-06ce-412c-8b9c-45613e2cf453/dash.png" alt="Dashboard" style="width:100%;display:block">
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:400px;height:400px;top:-20%;left:80%"></div>
+  <div class="container">
+    <p class="sec-label sr">OUR CLIENTS</p><h2 class="sec-title sr d1" style="margin-bottom:3rem">Trusted by global industry leaders.</h2>
+    <div class="marq-wrap sr d2">
+      <div class="marq-fade-l"></div><div class="marq-fade-r"></div>
+      <div class="marq-track">
+        <img src="https://files.peachworlds.com/website/4fbac641-b810-4c86-a833-9c3e1d3e9eb8/div-framer-1lv732o-4.svg" alt=""><img src="https://files.peachworlds.com/website/7b7e66fd-5677-42b3-a485-9baf625c956c/div-framer-1lv732o-.svg" alt=""><img src="https://files.peachworlds.com/website/11b725d2-55cb-4b24-bdd7-999e2d08578d/prada-logo-1.svg" alt=""><img src="https://files.peachworlds.com/website/f44ca6fd-01d3-41f9-a081-13286135d2af/div-framer-1lv732o-2.svg" alt=""><img src="https://files.peachworlds.com/website/2790dacc-3313-4a19-a267-2881f3a0988a/disney-wordmark-1.svg" alt=""><img src="https://files.peachworlds.com/website/b3bfc30c-7e7e-40ff-87d3-a709e0f95939/div-framer-1lv732o-3.svg" alt=""><img src="https://files.peachworlds.com/website/2f608af4-37a6-4d2e-8ef2-d72a5578a21d/div-framer-1lv732o-5.svg" alt=""><img src="https://files.peachworlds.com/website/2f608af4-37a6-4d2e-8ef2-d72a5578a21d/div-framer-1lv732o-5.svg" alt="">
+        <img src="https://files.peachworlds.com/website/4fbac641-b810-4c86-a833-9c3e1d3e9eb8/div-framer-1lv732o-4.svg" alt=""><img src="https://files.peachworlds.com/website/7b7e66fd-5677-42b3-a485-9baf625c956c/div-framer-1lv732o-.svg" alt=""><img src="https://files.peachworlds.com/website/11b725d2-55cb-4b24-bdd7-999e2d08578d/prada-logo-1.svg" alt=""><img src="https://files.peachworlds.com/website/f44ca6fd-01d3-41f9-a081-13286135d2af/div-framer-1lv732o-2.svg" alt=""><img src="https://files.peachworlds.com/website/2790dacc-3313-4a19-a267-2881f3a0988a/disney-wordmark-1.svg" alt=""><img src="https://files.peachworlds.com/website/b3bfc30c-7e7e-40ff-87d3-a709e0f95939/div-framer-1lv732o-3.svg" alt=""><img src="https://files.peachworlds.com/website/2f608af4-37a6-4d2e-8ef2-d72a5578a21d/div-framer-1lv732o-5.svg" alt=""><img src="https://files.peachworlds.com/website/2f608af4-37a6-4d2e-8ef2-d72a5578a21d/div-framer-1lv732o-5.svg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:550px;height:550px;top:0;left:-15%"></div><div class="bg-c glow pulse" style="width:350px;height:350px;top:60%;left:75%"></div>
+  <div class="container">
+    <p class="sec-label sr">SOLUTIONS</p><h2 class="sec-title sr d1" style="max-width:500px">The future of digital defense.</h2>
+    <p class="sec-text sr d2" style="margin-top:1rem;margin-bottom:3rem">We provide cutting-edge solutions to safeguard your systems and data against all forms of cyber attacks.</p>
+    <div class="grid3">
+      <div class="card sr d2"><img src="https://files.peachworlds.com/website/2148443c-9b60-402f-b939-5857d631e9db/frame-1707479758-1.jpg" alt="" class="card-img"><h3>Threat Detection</h3><p class="card-desc">Proactive monitoring and alerts.</p></div>
+      <div class="card sr d3"><img src="https://files.peachworlds.com/website/85793a20-2857-4ad9-b912-d89c73087a42/frame-1707479758-2.jpg" alt="" class="card-img"><h3>Data Protection</h3><p class="card-desc">Secure your sensitive information.</p></div>
+      <div class="card sr d4"><img src="https://files.peachworlds.com/website/544ac49c-d6df-4d80-9b0e-82bde5d95110/frame-1707479758.jpg" alt="" class="card-img"><h3>Incident Response</h3><p class="card-desc">Rapid recovery from breaches.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sep">
+  <div class="bg-c ring fl" style="width:650px;height:650px;top:5%;left:60%"></div><div class="bg-c glow pulse" style="width:300px;height:300px;top:70%;left:-5%"></div>
+  <div class="container">
+    <p class="sec-label sr">ABOUT OUR SOLUTIONS</p><h2 class="sec-title sr d1">Our Approach</h2>
+    <p class="sec-text sr d2" style="margin-top:1rem;margin-bottom:4rem">We combine advanced technology with expert analysis to deliver robust and reliable cybersecurity solutions.</p>
+    <div class="sol-row"><div class="sol-text"><p class="sol-tag sr-l d1">SOLUTION 1</p><h2 class="sol-title sr-l d2">Advanced Threat Detection.</h2><p class="sol-desc sr-l d3">Our systems continuously monitor for suspicious activity, identifying and neutralizing threats before they can cause harm.</p><div class="sr-l d4"><a href="#feedback" class="cta-btn">Get a Demo <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div></div><div class="sol-img-wrap"><div class="sol-img sr-r d2"><span class="sol-num">01</span><img src="https://files.peachworlds.com/website/51ca10ed-0a0d-4042-86b5-7c402c21f04d/frame-1707479969.jpg" alt=""></div></div></div>
+    <div class="sol-row rev"><div class="sol-text" style="order:2"><p class="sol-tag sr-r d1">SOLUTION 2</p><h2 class="sol-title sr-r d2">Comprehensive Data Protection.</h2><p class="sol-desc sr-r d3">We implement multi-layered security protocols to encrypt and secure your data, ensuring its integrity and confidentiality.</p><div class="sr-r d4"><a href="#feedback" class="cta-btn">Learn More <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div></div><div class="sol-img-wrap" style="order:1"><div class="sol-img sr-l d2"><span class="sol-num">02</span><img src="https://files.peachworlds.com/website/228feea6-ba3d-478c-b87d-b59e252c20f1/frame-1707479970.jpg" alt=""></div></div></div>
+    <div class="sol-row"><div class="sol-text"><p class="sol-tag sr-l d1">SOLUTION 3</p><h2 class="sol-title sr-l d2">Rapid Incident Response.</h2><p class="sol-desc sr-l d3">Our expert team is on standby to quickly respond to any security incidents, minimizing downtime and damage.</p><div class="sr-l d4"><a href="#feedback" class="cta-btn">Contact Us <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div></div><div class="sol-img-wrap"><div class="sol-img sr-r d2"><span class="sol-num">03</span><img src="https://files.peachworlds.com/website/1d2ca8bf-1ab2-4a91-bb8d-4ee61760b326/frame-1707479971.jpg" alt=""></div></div></div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:500px;height:500px;top:-10%;left:75%"></div><div class="bg-c glow pulse" style="width:350px;height:350px;top:55%;left:-8%"></div>
+  <div class="container">
+    <p class="sec-label sr">INDUSTRIES</p><h2 class="sec-title sr d1" style="max-width:500px">Tailored for diverse businesses.</h2>
+    <p class="sec-text sr d2" style="margin-top:1rem;margin-bottom:3rem">Our cybersecurity solutions are designed to meet the unique needs and compliance requirements of various industries.</p>
+    <div class="grid4">
+      <div class="ind-card sr d2"><img src="https://files.peachworlds.com/website/6eacbeba-aa75-47fc-bd2f-d8fe0bb9bc60/saas-vector-1-1.png" alt=""><h2>Financial Services</h2><p>We provide robust security for financial institutions, protecting sensitive customer data and ensuring regulatory compliance.</p></div>
+      <div class="ind-card sr d3"><img src="https://files.peachworlds.com/website/88636182-5877-4741-bc9f-fba4cf9341e6/group.png" alt=""><h2>Healthcare Providers</h2><p>Securing patient records and critical medical systems with advanced, compliant cybersecurity measures.</p></div>
+      <div class="ind-card sr d4"><h2>Government
+Agencies</h2><p>Protecting national security and public data with high-level, resilient cybersecurity frameworks.</p></div>
+      <div class="ind-card sr d5"><img src="https://files.peachworlds.com/website/2aca4ce7-986f-4813-bde0-d989adedd5dd/frame.png" alt=""><h2>Small to Large Enterprises</h2><p>Scalable security solutions designed to protect businesses of all sizes from evolving cyber threats.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:500px;height:500px;top:-10%;left:75%"></div>
+  <div class="container">
+    <p class="sec-label sr">WHY CHOOSE US</p><h2 class="sec-title sr d1" style="max-width:700px;margin-bottom:3.5rem">Reliable. Proactive. Expert.<br>Welcome to Cybersecurity.</h2>
+    <div class="grid4">
+      <div class="stat-card sr d2"><h2>+48%</h2><h4>Threat Reduction</h4></div>
+      <div class="stat-card sr d3"><h2>-21%</h2><h4>Downtime Cost</h4></div>
+      <div class="stat-card sr d4"><h2>10K+</h2><h4>Secure Networks</h4></div>
+      <div class="stat-card sr d5"><h2>21+</h2><h4>Years of Expertise</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:600px;height:600px;top:10%;left:-15%"></div><div class="bg-c glow pulse" style="width:250px;height:250px;top:70%;left:30%"></div>
+  <div class="container">
+    <p class="sec-label sr">TESTIMONIALS</p><h2 class="sec-title sr d1" style="margin-bottom:3rem">What our clients say.</h2>
+    <div class="grid3">
+      <div class="test-card sr d2"><div class="test-top"><img src="https://files.peachworlds.com/website/901e8c0f-d770-435f-90b7-8ee86878287b/image-1927.png" alt=""><div><h4>Jane Doe</h4><p>CTO, TechCorp</p></div></div><p class="quote">&ldquo;Their expertise in cybersecurity is unparalleled. We feel much safer and more confident in our digital defenses.&rdquo;</p></div>
+      <div class="test-card sr d3"><div class="test-top"><img src="https://files.peachworlds.com/website/2e91942c-6fc0-4166-9937-f9737c94cebb/image-1928.png" alt=""><div><h4>Mark Smith</h4><p>CEO, Global Finance</p></div></div><p class="quote">&ldquo;We saw measurable improvements within the first quarter and continue to benefit from their guidance.&rdquo;</p></div>
+      <div class="test-card sr d4"><div class="test-top"><img src="https://files.peachworlds.com/website/69562547-4567-4f84-aee8-9859ea56a931/image-1929.png" alt=""><div><h4>Emily White</h4><p>IT Director, HealthCare Inc.</p></div></div><p class="quote">&ldquo;Their insights were practical, data-driven, and immediately actionable.&rdquo;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sep">
+  <div class="bg-c ring fl" style="width:600px;height:600px;top:10%;left:-15%"></div>
+  <div class="container">
+    <p class="sec-label sr">PRICING</p><h2 class="sec-title sr d1" style="margin-bottom:3rem">Flexible plans for every need.</h2>
+    <div class="grid3">
+      <div class="price-card sr d2"><h3>Basic Protection</h3><p class="price-desc">Essential security for individuals or small teams.</p><p class="price-amount">$199<span>/mo</span></p><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Up to 2 devices</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Basic threat monitoring</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Email security</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">24/7 support</div><a href="#register" class="cta-btn" style="margin-top:1.5rem">Get Started <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div>
+      <div class="price-card pop sr d3"><span class="pop-badge">Popular</span><h3>Advanced Security</h3><p class="price-desc">Ideal for growing businesses needing advanced features.</p><p class="price-amount">$499<span>/mo</span></p><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Up to 10 devices</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Advanced threat detection</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Data encryption</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Incident response</div><a href="#feedback" class="cta-btn" style="margin-top:1.5rem">Contact Sales <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div>
+      <div class="price-card sr d4"><h3>Enterprise Shield</h3><p class="price-desc">Best for large organizations and complex needs.</p><p class="price-amount">$899<span>/mo</span></p><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Unlimited Devices</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Custom security solutions</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Dedicated security team</div><div class="price-feat"><img src="https://files.peachworlds.com/website/74f4c9c0-3bfb-4bbd-b661-692e2704b095/volume-base-blk.svg" alt="">Full incident management</div><a href="#feedback" class="cta-btn" style="margin-top:1.5rem">Contact Sales <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="sep">
+  <div class="bg-c ring fl" style="width:700px;height:700px;top:-10%;left:-10%"></div><div class="bg-c glow pulse" style="width:500px;height:500px;top:30%;left:70%"></div>
+  <div class="container grid2" style="align-items:start">
+    <div><p class="sec-label sr">CONTACT US</p><h2 class="sec-title sr d1" style="margin-bottom:1.5rem">We'd love to hear from you.</h2><p class="sec-text sr d2" style="margin-bottom:2.5rem">Have questions about our services? Send us your feedback or inquiry and our team will respond within 24 hours.</p>
+      <div class="sr d3"><div class="contact-item">✉️ info@cybersecurity.com</div><div class="contact-item">📍 123 Cyber Street, Digital City</div><div class="contact-item">📞 +1 (555) 123-4567</div></div>
+      <div class="sr d4" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.05)"><p style="color:rgba(255,255,255,.2);font-size:.65rem;text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px">Socials</p><div class="socials"><span>Instagram</span><span>LinkedIn</span><span>X</span></div></div></div>
+    <div class="sr-r d2"><div class="form-box"><div class="top-line"></div><h3>Send Feedback</h3><p class="form-sub">We value your input and respond to every message</p><div class="success-msg" id="fb-success">✅ Feedback submitted successfully!</div>
+      <form id="fb-form" novalidate>
+        <div class="field"><label>Your Name</label><input type="text" id="fb-name" placeholder="Enter your name"><p class="err-msg" id="fb-name-err"></p></div>
+        <div class="field"><label>Email Address</label><input type="email" id="fb-email" placeholder="Enter your email"><p class="err-msg" id="fb-email-err"></p></div>
+        <div class="field"><label>Your Message</label><textarea id="fb-msg" rows="5" placeholder="Tell us what's on your mind..."></textarea><p class="err-msg" id="fb-msg-err"></p></div>
+        <button type="submit" class="submit-btn">Send Message <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></button>
+      </form></div></div>
+  </div>
+</section>
+
+<!-- CTA + FOOTER -->
+<footer class="sep">
+  <div class="container cta-sec"><h2 class="sr">Secure your future with Cybersecurity.<br>Get protected today.</h2>
+    <div class="sr d2" style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap"><a href="#register" class="cta-btn">Get a Quote <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></a><a href="#about" class="explore">Learn More</a></div></div>
+  <div class="sep"><div class="container"><div class="footer-grid"><div><p style="color:#fff;font-size:1.25rem;font-weight:700;margin-bottom:6px">Cybersecurity</p><p style="color:rgba(255,255,255,.3);font-size:.85rem">info@cybersecurity.com</p></div><div><h4>Menu</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="javascript:void(0)" onclick="openPopup('login')">Login</a><a href="javascript:void(0)" onclick="openPopup('register')">Register</a><a href="#feedback">Feedback</a></div><div><h4>Services</h4><p>Solutions</p><p>Threats</p><p>Pricing</p></div><div><h4>Socials</h4><p>Instagram</p><p>Linkedin</p><p>X</p></div></div>
+    <div class="footer-bottom"><p>&copy; 2025 Cybersecurity. All rights reserved.</p><div><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div></div></div>
+</footer>
+
+<!-- AUTH POPUP MODAL -->
+<div id="popup-overlay" style="display:none">
+  <div id="popup-box">
+    <button id="popup-close" onclick="closePopup()">&times;</button>
+    <div class="top-line"></div>
+    <div id="popup-tabs">
+      <button class="pop-tab active" onclick="switchTab('login')">Sign In</button>
+      <button class="pop-tab" onclick="switchTab('register')">Sign Up</button>
+    </div>
+    <!-- SIGN IN FORM -->
+    <div id="tab-login" class="tab-body">
+      <p class="form-sub" style="text-align:center;margin-bottom:1.5rem">🔒 Secure access to your dashboard</p>
+      <!-- Social Login -->
+      <div class="social-btns">
+        <button type="button" class="social-btn google" onclick="alert('🔗 Redirecting to Google Sign In...')"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Continue with Google</button>
+        <button type="button" class="social-btn linkedin" onclick="alert('🔗 Redirecting to LinkedIn Sign In...')"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Continue with LinkedIn</button>
+        <div class="social-row">
+          <button type="button" class="social-btn github" onclick="alert('🔗 Redirecting to GitHub Sign In...')"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</button>
+          <button type="button" class="social-btn microsoft" onclick="alert('🔗 Redirecting to Microsoft Sign In...')"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="13" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="13" width="10" height="10" fill="#00A4EF"/><rect x="13" y="13" width="10" height="10" fill="#FFB900"/></svg>Microsoft</button>
+        </div>
+      </div>
+      <div class="social-divider"><span>or sign in with email</span></div>
+      <div class="success-msg" id="login-success">✅ Login successful!</div>
+      <form id="login-form" novalidate>
+        <div class="field"><label>Username</label><input type="text" id="login-user" placeholder="Enter your username"><p class="err-msg" id="login-user-err"></p></div>
+        <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="Enter your password"><button type="button" class="toggle-pw" data-target="login-pass">Show</button><p class="err-msg" id="login-pass-err"></p></div>
+        <button type="submit" class="submit-btn">Sign In <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></button>
+      </form>
+      <p class="form-link">Don't have an account? <a href="javascript:void(0)" onclick="switchTab('register')">Sign Up</a></p>
+    </div>
+    <!-- SIGN UP FORM -->
+    <div id="tab-register" class="tab-body" style="display:none">
+      <p class="form-sub" style="text-align:center;margin-bottom:1.5rem">🛡️ Join thousands of secured organizations</p>
+      <!-- Social Sign Up -->
+      <div class="social-btns">
+        <button type="button" class="social-btn google" onclick="alert('🔗 Redirecting to Google Sign Up...')"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Sign up with Google</button>
+        <button type="button" class="social-btn linkedin" onclick="alert('🔗 Redirecting to LinkedIn Sign Up...')"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Sign up with LinkedIn</button>
+        <div class="social-row">
+          <button type="button" class="social-btn github" onclick="alert('🔗 Redirecting to GitHub Sign Up...')"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</button>
+          <button type="button" class="social-btn microsoft" onclick="alert('🔗 Redirecting to Microsoft Sign Up...')"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="13" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="13" width="10" height="10" fill="#00A4EF"/><rect x="13" y="13" width="10" height="10" fill="#FFB900"/></svg>Microsoft</button>
+        </div>
+      </div>
+      <div class="social-divider"><span>or sign up with email</span></div>
+      <div class="success-msg" id="reg-success">✅ Account created successfully!</div>
+      <form id="reg-form" novalidate>
+        <div class="field"><label>Full Name</label><input type="text" id="reg-name" placeholder="Enter your full name"><p class="err-msg" id="reg-name-err"></p></div>
+        <div class="field"><label>Email Address</label><input type="email" id="reg-email" placeholder="Enter your email address"><p class="err-msg" id="reg-email-err"></p></div>
+        <div class="field"><label>Password</label><input type="password" id="reg-pass" placeholder="Create a password (min 6 chars)"><button type="button" class="toggle-pw" data-target="reg-pass">Show</button><p class="err-msg" id="reg-pass-err"></p></div>
+        <div class="field"><label>Confirm Password</label><input type="password" id="reg-confirm" placeholder="Confirm your password"><button type="button" class="toggle-pw" data-target="reg-confirm">Show</button><p class="err-msg" id="reg-confirm-err"></p></div>
+        <button type="submit" class="submit-btn">Create Account <img src="https://files.peachworlds.com/website/fce3debf-c4ef-469f-ab22-5304bf1b16a3/arow-white.svg" alt=""></button>
+      </form>
+      <p class="form-link">Already have an account? <a href="javascript:void(0)" onclick="switchTab('login')">Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="btt"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 14V4M4 8l5-5 5 5"/></svg></div>
+
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+
+<!-- ═══════════════════════════════════════ -->
+<!--           JAVASCRIPT                    -->
+<!-- ═══════════════════════════════════════ -->
+<script>
+// === POPUP FUNCTIONS (global) ===
+function openPopup(tab){
+  document.getElementById('popup-overlay').style.display='flex';
+  document.getElementById('popup-overlay').classList.remove('closing');
+  document.body.style.overflow='hidden';
+  switchTab(tab||'login');
+}
+function closePopup(){
+  var ov=document.getElementById('popup-overlay');
+  ov.classList.add('closing');
+  setTimeout(function(){ov.style.display='none';ov.classList.remove('closing');document.body.style.overflow=''},300);
+}
+function switchTab(tab){
+  document.getElementById('tab-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('tab-register').style.display=tab==='register'?'block':'none';
+  var tabs=document.querySelectorAll('.pop-tab');
+  tabs[0].classList.toggle('active',tab==='login');
+  tabs[1].classList.toggle('active',tab==='register');
+  // re-animate
+  var el=document.getElementById('tab-'+tab);
+  el.style.animation='none';el.offsetHeight;el.style.animation='tabFade .4s ease';
+}
+
+(function(){
+  // === SHOW POPUP IMMEDIATELY ON PAGE LOAD ===
+  setTimeout(function(){ openPopup('login'); }, 1500);
+
+  // === AUTO POPUP EVERY 60 SECONDS ===
+  setInterval(function(){
+    var ov=document.getElementById('popup-overlay');
+    if(ov.style.display!=='flex') openPopup('login');
+  },60000);
+
+  // CLOSE ON OVERLAY CLICK
+  document.getElementById('popup-overlay').addEventListener('click',function(e){
+    if(e.target===this) closePopup();
+  });
+  // CLOSE ON ESC KEY
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') closePopup()});
+
+  // SCROLL REVEAL
+  var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.sr,.sr-l,.sr-r,.sr-s').forEach(function(el){obs.observe(el)});
+
+  // IMAGE REVEAL
+  var imgObs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('revealed')})},{threshold:.3});
+  document.querySelectorAll('.img-reveal').forEach(function(el){imgObs.observe(el)});
+
+  // AVATAR POP
+  var avObs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('popped')})},{threshold:.5});
+  document.querySelectorAll('.avatars').forEach(function(el){avObs.observe(el)});
+
+  // STAT COUNTER BOUNCE
+  var stObs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&!e.target.classList.contains('counted'))e.target.classList.add('counted')})},{threshold:.5});
+  document.querySelectorAll('.stat-card').forEach(function(el){stObs.observe(el)});
+
+  // SCROLL: progress + header + btt + nav + hero fade + tilt + parallax
+  var bar=document.getElementById('scroll-bar'),hdr=document.getElementById('hdr'),btt=document.getElementById('btt');
+  var navLinks=document.querySelectorAll('#nav a[href^="#"]');
+  var sids=['home','about','services','feedback'];
+  var heroC=document.querySelector('#home .container');
+  var dashEl=document.querySelector('.tilt-scroll');
+  var bgGrid=document.getElementById('bg-grid');
+  window.addEventListener('scroll',function(){
+    var st=window.scrollY,total=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(total>0?(st/total)*100:0)+'%';
+    hdr.classList.toggle('scrolled',st>40);
+    btt.classList.toggle('show',st>600);
+    var cur='home';sids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=200)cur=id});
+    navLinks.forEach(function(a){var h=a.getAttribute('href');if(h&&h.startsWith('#'))a.classList.toggle('active',h==='#'+cur)});
+    if(heroC){heroC.style.opacity=Math.max(0,1-st/700);heroC.style.transform='translateY('+st*.2+'px)'}
+    if(dashEl){var r=dashEl.getBoundingClientRect();dashEl.style.transform='perspective(800px) rotateX('+((r.top/window.innerHeight-.5)*5)+'deg)'}
+    document.querySelectorAll('.sol-img').forEach(function(el){var r2=el.getBoundingClientRect();el.style.transform='translateY('+((r2.top+r2.height/2-window.innerHeight/2)*.06)+'px)'});
+    if(bgGrid)bgGrid.style.opacity=Math.max(.3,1-st/3000);
+  },{passive:true});
+
+  // BTT
+  btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  // CUSTOM CURSOR
+  var dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+  if(dot&&ring&&window.innerWidth>1023){
+    document.addEventListener('mousemove',function(e){dot.style.left=e.clientX-4+'px';dot.style.top=e.clientY-4+'px';ring.style.left=e.clientX-16+'px';ring.style.top=e.clientY-16+'px'});
+    document.querySelectorAll('a,.cta-btn,.submit-btn,button,.card,.ind-card,.test-card,.price-card,.stat-card,.socials span,.pop-tab').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='rgba(255,255,255,.4)';dot.style.transform='scale(2)'});
+      el.addEventListener('mouseleave',function(){ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(255,255,255,.2)';dot.style.transform='scale(1)'});
+    });
+  }
+
+  // BUTTON RIPPLE
+  document.querySelectorAll('.cta-btn').forEach(function(btn){btn.addEventListener('click',function(e){
+    var r=btn.getBoundingClientRect(),rip=document.createElement('span');rip.className='ripple';var sz=Math.max(r.width,r.height);
+    rip.style.width=rip.style.height=sz+'px';rip.style.left=(e.clientX-r.left-sz/2)+'px';rip.style.top=(e.clientY-r.top-sz/2)+'px';
+    btn.appendChild(rip);setTimeout(function(){rip.remove()},600);
+  })});
+
+  // 3D CARD TILT
+  document.querySelectorAll('.card,.ind-card,.test-card,.price-card,.stat-card,.form-box').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform='perspective(800px) rotateX('+((y-.5)*8)+'deg) rotateY('+((x-.5)*-8)+'deg) translateY(-8px)';
+      c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+    });
+    c.addEventListener('mouseleave',function(){c.style.transform='perspective(800px) rotateX(0) rotateY(0) translateY(0)'});
+  });
+
+  // PARTICLES
+  var pc=document.getElementById('particles');
+  setInterval(function(){
+    var p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'%';p.style.top='100%';
+    var sz=Math.random()*3+1;p.style.width=p.style.height=sz+'px';
+    p.style.opacity=Math.random()*.12+.03;
+    p.style.animation='particleUp '+(Math.random()*8+5)+'s linear forwards';
+    pc.appendChild(p);setTimeout(function(){p.remove()},13000);
+  },500);
+
+  // ORBS
+  setTimeout(function(){document.querySelectorAll('.bg-orb').forEach(function(o){o.classList.add('on')})},300);
+  var orb1=document.getElementById('orb1'),mx=window.innerWidth/2,my=window.innerHeight/2;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+  (function orbF(){
+    if(orb1){var cx=parseFloat(orb1.style.marginLeft||0),cy=parseFloat(orb1.style.marginTop||0);
+    orb1.style.marginLeft=(cx+((mx-window.innerWidth/2)*.03-cx)*.02)+'px';
+    orb1.style.marginTop=(cy+((my-window.innerHeight/2)*.03-cy)*.02)+'px'}
+    requestAnimationFrame(orbF);
+  })();
+
+  // MOBILE MENU
+  var mobBtn=document.getElementById('mob-btn'),mobMenu=document.getElementById('mob-menu');
+  mobBtn.addEventListener('click',function(){mobMenu.classList.toggle('open')});
+  mobMenu.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){mobMenu.classList.remove('open')})});
+
+  // TOGGLE PW
+  document.querySelectorAll('.toggle-pw').forEach(function(b){b.addEventListener('click',function(){
+    var inp=document.getElementById(b.getAttribute('data-target'));
+    if(inp.type==='password'){inp.type='text';b.textContent='Hide'}else{inp.type='password';b.textContent='Show'}
+  })});
+
+  // HELPERS
+  function showErr(id,m){var el=document.getElementById(id);el.textContent='\u26A0 '+m;el.classList.add('show')}
+  function hideErr(id){document.getElementById(id).classList.remove('show')}
+  function showOk(id){var el=document.getElementById(id);el.style.display='block';setTimeout(function(){el.style.display='none'},3000)}
+  function isEm(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+
+  // LOGIN VALIDATION (popup)
+  document.getElementById('login-form').addEventListener('submit',function(e){
+    e.preventDefault();var u=document.getElementById('login-user').value.trim(),p=document.getElementById('login-pass').value.trim(),ok=true;
+    hideErr('login-user-err');hideErr('login-pass-err');
+    if(!u){showErr('login-user-err','Username is required');ok=false}
+    if(!p){showErr('login-pass-err','Password is required');ok=false}
+    else if(p.length<6){showErr('login-pass-err','Password must be at least 6 characters');ok=false}
+    if(ok){showOk('login-success');alert('\u2705 Login successful! Welcome back, '+u+'!');this.reset();setTimeout(closePopup,1500)}
+  });
+
+  // REGISTER VALIDATION (popup)
+  document.getElementById('reg-form').addEventListener('submit',function(e){
+    e.preventDefault();var n=document.getElementById('reg-name').value.trim(),em=document.getElementById('reg-email').value.trim(),p=document.getElementById('reg-pass').value.trim(),c=document.getElementById('reg-confirm').value.trim(),ok=true;
+    hideErr('reg-name-err');hideErr('reg-email-err');hideErr('reg-pass-err');hideErr('reg-confirm-err');
+    if(!n){showErr('reg-name-err','Name is required');ok=false}
+    if(!em){showErr('reg-email-err','Email is required');ok=false}else if(!isEm(em)){showErr('reg-email-err','Please enter a valid email address');ok=false}
+    if(!p){showErr('reg-pass-err','Password is required');ok=false}else if(p.length<6){showErr('reg-pass-err','Password must be at least 6 characters');ok=false}
+    if(!c){showErr('reg-confirm-err','Please confirm your password');ok=false}else if(p!==c){showErr('reg-confirm-err','Passwords do not match');ok=false}
+    if(ok){showOk('reg-success');alert('\u2705 Registration successful! Welcome, '+n+'!');this.reset();setTimeout(closePopup,1500)}
+  });
+
+  // FEEDBACK VALIDATION (page)
+  document.getElementById('fb-form').addEventListener('submit',function(e){
+    e.preventDefault();var n=document.getElementById('fb-name').value.trim(),em=document.getElementById('fb-email').value.trim(),m=document.getElementById('fb-msg').value.trim(),ok=true;
+    hideErr('fb-name-err');hideErr('fb-email-err');hideErr('fb-msg-err');
+    if(!n){showErr('fb-name-err','Name is required');ok=false}
+    if(!em){showErr('fb-email-err','Email is required');ok=false}else if(!isEm(em)){showErr('fb-email-err','Please enter a valid email address');ok=false}
+    if(!m){showErr('fb-msg-err','Message is required');ok=false}else if(m.length<10){showErr('fb-msg-err','Message must be at least 10 characters');ok=false}
+    if(ok){showOk('fb-success');alert('\u2705 Thank you, '+n+'! Your feedback has been submitted successfully.');this.reset()}
+  });
+
+  // CLEAR ERRORS ON INPUT
+  document.querySelectorAll('input,textarea').forEach(function(inp){inp.addEventListener('input',function(){var e=this.parentElement.querySelector('.err-msg');if(e)e.classList.remove('show')})});
+})();
+</script>
+</body>
+</html>
